@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="唐代诗人关系网络：探索诗人交游、代表作与古诗全文。">
+  <title>唐代诗人关系网络</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#network">跳到关系网络</a>
+
+  <main class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="返回关系网络首页">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span>诗人关系网络</span>
+      </a>
+      <div class="header-meta" aria-label="数据概览">
+        <span><b id="poet-count">28</b> 位诗人</span>
+        <span><b id="relation-count">32</b> 段交游</span>
+      </div>
+      <button class="round-button mobile-filter-button" id="mobile-filter-button" type="button" aria-label="打开筛选" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+      </button>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">THE POETRY CONSTELLATION · 唐</p>
+        <h1 id="page-title"><em>群星璀璨</em><br>盛唐诗坛交游录</h1>
+        <p class="hero-intro">从李白与杜甫的一见如故，到“推敲”二字的千古佳话。拖动画布，走近诗人，也走进诗与人的相逢。</p>
+      </div>
+      <form class="search" id="search-form" role="search">
+        <label class="sr-only" for="search-input">搜索诗人姓名</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="search-input" type="search" placeholder="搜索诗人姓名" autocomplete="off">
+        <button type="submit">寻找</button>
+      </form>
+    </section>
+
+    <section class="network-stage" id="network" aria-label="唐代诗人关系网络">
+      <div class="watercolor watercolor-one" aria-hidden="true"></div>
+      <div class="watercolor watercolor-two" aria-hidden="true"></div>
+      <div class="network-toolbar">
+        <div class="view-label">
+          <span class="live-dot"></span>
+          <span id="view-status">全部诗人 · 全部关系</span>
+        </div>
+        <div class="zoom-actions">
+          <button class="icon-button" id="zoom-out" type="button" aria-label="缩小">−</button>
+          <button class="icon-button" id="reset-view" type="button" aria-label="重置视图">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6M4 4v4.6h4.6"/></svg>
+          </button>
+          <button class="icon-button" id="zoom-in" type="button" aria-label="放大">＋</button>
+        </div>
+      </div>
+
+      <aside class="filter-panel" id="filter-panel" aria-label="筛选关系网络">
+        <div class="filter-heading">
+          <span>探索路径</span>
+          <button id="clear-filter" type="button">清除</button>
+        </div>
+        <div class="filter-group">
+          <p>关系类型</p>
+          <div class="filter-list" id="relation-filters"></div>
+        </div>
+        <div class="filter-group">
+          <p>诗人流派</p>
+          <div class="filter-list" id="school-filters"></div>
+        </div>
+        <p class="filter-note">再次点击已选项可取消筛选</p>
+      </aside>
+
+      <div id="chart" role="img" aria-label="可缩放、拖拽的唐代诗人关系图谱"></div>
+
+      <div class="stage-tip">
+        <span class="desktop-tip">滚轮缩放 · 拖拽平移 · 点击节点或连线</span>
+        <span class="mobile-tip">双指缩放 · 拖拽平移 · 点击探索</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="detail-panel" id="detail-panel" aria-hidden="true" aria-labelledby="detail-name">
+    <button class="panel-close" id="detail-close" type="button" aria-label="关闭诗人详情">×</button>
+    <div class="detail-hero">
+      <p class="eyebrow" id="detail-category"></p>
+      <h2 id="detail-name"></h2>
+      <p class="detail-title" id="detail-title"></p>
+      <p class="detail-lifespan" id="detail-lifespan"></p>
+    </div>
+    <div class="detail-body">
+      <dl class="fact-grid">
+        <div><dt>字号</dt><dd id="detail-alias"></dd></div>
+        <div><dt>诗坛地位</dt><dd id="detail-primary"></dd></div>
+      </dl>
+      <section class="detail-section">
+        <p class="section-kicker">生平简介</p>
+        <p id="detail-biography"></p>
+      </section>
+      <section class="detail-section">
+        <p class="section-kicker">代表作</p>
+        <div class="masterpieces" id="detail-masterpieces"></div>
+      </section>
+      <section class="detail-section">
+        <div class="section-title-row">
+          <p class="section-kicker">古诗全文</p>
+          <span id="poem-total"></span>
+        </div>
+        <div class="poem-list" id="detail-poems"></div>
+      </section>
+    </div>
+  </aside>
+
+  <div class="modal" id="poem-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="panel-close modal-close" id="modal-close" type="button" aria-label="关闭">×</button>
+      <header class="modal-header">
+        <p class="eyebrow" id="modal-tag"></p>
+        <h2 id="modal-title"></h2>
+      </header>
+      <div class="modal-body">
+        <section class="story-block" id="story-block">
+          <p class="section-kicker" id="story-title">交往故事</p>
+          <p id="modal-story"></p>
+        </section>
+        <section>
+          <p class="section-kicker" id="modal-poems-title">相关诗词</p>
+          <div class="modal-poems" id="modal-poems"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/echarts.min.js"></script>
+  <script src="./assets/poetry-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
